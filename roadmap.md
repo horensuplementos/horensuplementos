@@ -4,8 +4,9 @@
 - [x] Disponibilizar create-order com autenticação interna e comunicação do navegador.
 - [x] Validar comunicação autenticada, cotação Melhor Envio e proteção do pagamento sem cobrança real.
 - [x] Executar verificação de segurança.
-- [ ] Solicitar publicação oficial e confirmar versão publicada.
-- [ ] Confirmar versão publicada e relatar limites dos testes.
+- [x] Solicitar publicação oficial (commit 0ffebd8).
+- [ ] Confirmar versão publicada — publicação solicitada; última consulta ainda indica versão anterior, aguardando processamento da plataforma.
+- [x] Relatar limites: domínio respondeu HTTP 200; 45 testes passaram; sem cobrança real, sem validação ponta a ponta do pedido/pagamento/etiqueta.
 - [ ] Validar compra completa e vínculo do pedido ao comprador — depende de compra iniciada pelo usuário; não gerar cobrança de teste em produção.
 
 - [x] Diagnosticar Git, commit e ambiente Live.
