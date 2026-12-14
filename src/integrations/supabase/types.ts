@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
@@ -27,6 +27,7 @@ export type Database = {
           revoked_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -64,6 +65,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -97,6 +99,7 @@ export type Database = {
           tokens_estimate: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -131,6 +134,7 @@ export type Database = {
           refresh_token: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string | null
           client_id?: string | null
@@ -168,6 +172,7 @@ export type Database = {
           updated_at: string
           word_count: number
         }
+        ComputedFields: never
         Insert: {
           auto_publish?: boolean
           categories?: string[]
@@ -198,7 +203,7 @@ export type Database = {
         Row: {
           ai_generated: boolean
           ai_generated_at: string | null
-          ai_history: Json
+          ai_history: NonNullable<Json>
           category: string | null
           content: string
           cover_image_url: string | null
@@ -218,10 +223,11 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           ai_generated_at?: string | null
-          ai_history?: Json
+          ai_history?: NonNullable<Json>
           category?: string | null
           content?: string
           cover_image_url?: string | null
@@ -244,7 +250,7 @@ export type Database = {
         Update: {
           ai_generated?: boolean
           ai_generated_at?: string | null
-          ai_history?: Json
+          ai_history?: NonNullable<Json>
           category?: string | null
           content?: string
           cover_image_url?: string | null
@@ -275,10 +281,10 @@ export type Database = {
           email: string | null
           first_product_added_at: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           items_count: number
           last_activity_at: string
-          metadata: Json
+          metadata: NonNullable<Json>
           recovered_at: string | null
           recovery_sent_at: string | null
           session_id: string
@@ -286,6 +292,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           abandoned_at?: string | null
           cart_total?: number
@@ -294,10 +301,10 @@ export type Database = {
           email?: string | null
           first_product_added_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           items_count?: number
           last_activity_at?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           recovered_at?: string | null
           recovery_sent_at?: string | null
           session_id: string
@@ -313,10 +320,10 @@ export type Database = {
           email?: string | null
           first_product_added_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           items_count?: number
           last_activity_at?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           recovered_at?: string | null
           recovery_sent_at?: string | null
           session_id?: string
@@ -341,6 +348,7 @@ export type Database = {
           updated_at: string
           usage_limit: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -382,6 +390,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -414,6 +423,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -442,6 +452,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -467,6 +478,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -537,6 +549,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           automation_log?: Json | null
           bling_order_id?: string | null
@@ -642,7 +655,7 @@ export type Database = {
           ai_faq: Json | null
           ai_generated: boolean
           ai_generated_at: string | null
-          ai_history: Json
+          ai_history: NonNullable<Json>
           ai_keywords: string[] | null
           ai_meta_description: string | null
           benefits_input: string | null
@@ -665,6 +678,7 @@ export type Database = {
           updated_at: string
           weight: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           ai_benefits?: Json | null
@@ -673,7 +687,7 @@ export type Database = {
           ai_faq?: Json | null
           ai_generated?: boolean
           ai_generated_at?: string | null
-          ai_history?: Json
+          ai_history?: NonNullable<Json>
           ai_keywords?: string[] | null
           ai_meta_description?: string | null
           benefits_input?: string | null
@@ -704,7 +718,7 @@ export type Database = {
           ai_faq?: Json | null
           ai_generated?: boolean
           ai_generated_at?: string | null
-          ai_history?: Json
+          ai_history?: NonNullable<Json>
           ai_keywords?: string[] | null
           ai_meta_description?: string | null
           benefits_input?: string | null
@@ -747,6 +761,7 @@ export type Database = {
           user_id: string
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -792,12 +807,13 @@ export type Database = {
           description: string | null
           id: string
           image_url: string | null
-          items: Json
+          items: NonNullable<Json>
           section_key: string
           subtitle: string | null
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -806,7 +822,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
-          items?: Json
+          items?: NonNullable<Json>
           section_key: string
           subtitle?: string | null
           title?: string | null
@@ -820,7 +836,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
-          items?: Json
+          items?: NonNullable<Json>
           section_key?: string
           subtitle?: string | null
           title?: string | null
@@ -836,6 +852,7 @@ export type Database = {
           pickup_instructions: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           local_pickup_enabled?: boolean
@@ -860,6 +877,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -893,6 +911,7 @@ export type Database = {
           user_id: string
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           complement?: string | null
@@ -933,6 +952,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -956,6 +976,7 @@ export type Database = {
           converted_value: number | null
           recovered_carts: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       coupon_usage_summary: {
@@ -976,6 +997,7 @@ export type Database = {
           total_uses: number | null
           usage_limit: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1000,7 +1022,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
