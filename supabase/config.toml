@@ -11,8 +11,6 @@ project_id = "ycmhgmxstrjoiysbbpxh"
     verify_jwt = false
   [functions.shipping-label]
     verify_jwt = true
-  [functions.create-order]
-    verify_jwt = true
   [functions.manage-bling]
     verify_jwt = true
   [functions.calculate-shipping]

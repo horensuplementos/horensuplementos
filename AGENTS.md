@@ -16,3 +16,7 @@
   `node scripts/check-env-tracking.mjs --history` antes de enviar alterações.
 - Logs de diagnóstico podem informar nomes de variáveis, mas nunca seus
   valores. Chaves privadas pertencem somente ao ambiente do backend.
+
+# Checkout
+
+- `create-order` validates bearer tokens inside the handler and uses SDK CORS headers; keep platform JWT verification at its default to support current signing keys.
