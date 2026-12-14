@@ -1,6 +1,9 @@
 # Roadmap
 
 ## Checkout oficial — dezembro de 2026
+- [x] Confirmar nova falha: create-order retornou 500; preflight e calculate-shipping responderam 200.
+- [ ] Identificar a causa do 500 — aguarda nova tentativa do usuário com registro específico da falha.
+- [ ] Validar criação completa após corrigir a causa confirmada.
 - [x] Disponibilizar create-order com autenticação interna e comunicação do navegador.
 - [x] Validar comunicação autenticada, cotação Melhor Envio e proteção do pagamento sem cobrança real.
 - [x] Executar verificação de segurança.

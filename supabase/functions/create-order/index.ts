@@ -35,6 +35,7 @@ function validCpf(value: string) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  const requestId = crypto.randomUUID()
   const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
     status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })
@@ -141,7 +142,10 @@ Deno.serve(async (req) => {
       delivery_method: body.delivery_method,
       cart_session_id: cartSessionId,
     }).select('*').single()
-    if (orderError || !order) return json({ error: 'Não foi possível criar o pedido.' }, 500)
+    if (orderError || !order) {
+      console.error(JSON.stringify({ request_id: requestId, stage: 'insert_order', code: orderError?.code, message: orderError?.message }))
+      return json({ error: 'Não foi possível criar o pedido. Tente novamente e informe esta referência se o erro continuar.', reference: requestId }, 500)
+    }
 
     const orderItems = [...quantities].map(([id, quantity]) => {
       const product: any = productById.get(id)
@@ -149,8 +153,9 @@ Deno.serve(async (req) => {
     })
     const { error: itemError } = await admin.from('order_items').insert(orderItems)
     if (itemError) {
+      console.error(JSON.stringify({ request_id: requestId, stage: 'insert_order_items', code: itemError.code, message: itemError.message }))
       await admin.from('orders').delete().eq('id', order.id)
-      return json({ error: 'Não foi possível registrar os itens do pedido.' }, 500)
+      return json({ error: 'Não foi possível registrar os itens do pedido.', reference: requestId }, 500)
     }
 
     await admin.from('profiles').update({ name: body.customer.name, phone: body.customer.phone || null, cpf }).eq('user_id', user.id)

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, CheckCircle2, Clock3, Copy, CreditCard, Loader2, Package, Receipt, Truck, XCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { functionErrorMessage } from "@/lib/functionError";
 
 type OrderRow = {
   id: string;
@@ -139,7 +140,7 @@ const AccountOrders = () => {
     if (error || !paymentUrl) {
       toast({
         title: "Não foi possível gerar o pagamento",
-        description: error?.message || "Tente novamente em alguns instantes.",
+        description: await functionErrorMessage(error, "Tente novamente em alguns instantes."),
         variant: "destructive",
       });
       return;

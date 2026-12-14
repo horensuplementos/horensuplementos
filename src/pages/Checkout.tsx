@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowLeft, ShoppingBag, Loader2, Truck, Plus, Pencil, Trash2, MapPin, Star, Check, Store } from "lucide-react";
 import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
+import { functionErrorMessage } from "@/lib/functionError";
 
 interface ShippingOption {
   id: number;
@@ -533,7 +534,7 @@ const Checkout = () => {
           cart_session_key: sessionKey,
         },
       });
-      if (orderError || !orderData?.order) throw orderError || new Error(orderData?.error || "Não foi possível criar o pedido.");
+      if (orderError || !orderData?.order) throw new Error(await functionErrorMessage(orderError, orderData?.error || "Não foi possível criar o pedido."));
       const order = orderData.order;
 
       // Create Mercado Pago payment and redirect
@@ -551,7 +552,7 @@ const Checkout = () => {
         paymentWindow?.close();
         toast({
           title: "Erro ao gerar pagamento",
-          description: "O pedido foi criado mas houve um erro ao gerar o link de pagamento. Tente novamente na página do pedido.",
+          description: await functionErrorMessage(paymentError, "O pedido foi criado mas houve um erro ao gerar o link de pagamento. Tente novamente na página do pedido."),
           variant: "destructive",
         });
         clearCart();
